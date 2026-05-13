@@ -1,0 +1,47 @@
+<div class="container confirmation-container main-content">
+  @if (loading()) {
+    <div class="loading-state">
+      <span class="spinner-dark"></span>
+    </div>
+  } @else if (order()) {
+    <div class="confirmation-content">
+      <div class="success-header">
+        <div class="check-circle">
+          <lucide-icon [name]="CheckIcon" [size]="32" strokeWidth="1.5"></lucide-icon>
+        </div>
+        <h1>¡Gracias, {{ authService.currentUser()?.name }}!</h1>
+        <p class="subtitle">Tu orden ha sido confirmada</p>
+      </div>
+
+      <div class="order-number-box">
+        <span class="label">Orden</span>
+        <span class="value">{{ orderId() }}</span>
+      </div>
+
+      <div class="order-summary-list">
+        @for (item of order()?.items; track item.product_name) {
+          <div class="confirmation-item">
+            <div class="item-info">
+              <span class="item-name">{{ item.quantity }}x {{ item.product_name }}</span>
+              <span class="item-price">{{ formatPrice(item.price * item.quantity) }}</span>
+            </div>
+          </div>
+        }
+        <div class="total-row">
+          <span class="label">Total Final</span>
+          <span class="value">{{ formatPrice(order()?.total || 0) }}</span>
+        </div>
+      </div>
+
+      <div class="shipping-info">
+        <span class="shipping-label">Enviar a:</span>
+        <p class="shipping-address">Dirección de envío registrada en tu cuenta</p>
+      </div>
+
+      <div class="confirmation-actions">
+        <a routerLink="/cuenta" class="btn btn-primary">Ver mis órdenes</a>
+        <a routerLink="/catalogo" class="btn btn-outline">Seguir comprando</a>
+      </div>
+    </div>
+  }
+</div>

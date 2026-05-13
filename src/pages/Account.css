@@ -1,0 +1,246 @@
+.account-page {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.account-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 3rem;
+}
+
+/* Sidebar Nav */
+.account-sidebar {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  height: fit-content;
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.account-nav-btn:hover {
+  background: var(--bg-color);
+  color: var(--primary-color);
+}
+
+.account-nav-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.account-nav-btn.active:hover {
+  background: var(--primary-hover);
+  color: white;
+}
+
+.account-nav-btn.logout {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  border-radius: 0;
+  padding-top: 1.5rem;
+}
+
+.account-nav-btn.logout:hover {
+  background: transparent;
+  color: var(--danger-color);
+}
+
+/* Tab Content */
+.tab-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header-row h2 {
+  margin-bottom: 0;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Orders */
+.order-card {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.order-id {
+  display: block;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.order-date {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.order-items {
+  margin-bottom: 1.5rem;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.tracking-timeline {
+  margin-top: 1.5rem;
+  background: var(--bg-color);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.tracking-timeline h4 {
+  margin-bottom: 1rem;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.timeline-step:last-child {
+  margin-bottom: 0;
+}
+
+.step-icon {
+  color: var(--primary-color);
+}
+
+.step-date {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.step-text {
+  font-weight: 500;
+}
+
+/* Addresses */
+.addresses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.address-card {
+  padding: 1.5rem;
+  position: relative;
+}
+
+.address-card.default {
+  border: 2px solid var(--primary-color);
+}
+
+.default-badge {
+  position: absolute;
+  top: -10px;
+  right: 1.5rem;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.address-card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.address-card p {
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.address-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-danger {
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+  background: #fee2e2;
+  border-color: var(--danger-color);
+}
+
+/* Profile */
+.profile-form {
+  padding: 2rem;
+  max-width: 600px;
+}
+
+@media (max-width: 900px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

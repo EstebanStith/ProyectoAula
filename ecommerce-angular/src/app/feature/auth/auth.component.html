@@ -1,0 +1,67 @@
+<div class="auth-page container">
+  <div class="auth-card card">
+    <div class="auth-header">
+      <lucide-icon [name]="isLogin() ? LogInIcon : UserPlusIcon" [size]="48"></lucide-icon>
+      <h1>{{ isLogin() ? 'Iniciar Sesión' : 'Crear Cuenta' }}</h1>
+      <p>{{ isLogin() ? 'Ingresa tus credenciales para continuar' : 'Únete a Punto Co y disfruta de la mejor experiencia' }}</p>
+    </div>
+
+    <form [formGroup]="isLogin() ? loginForm : registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      @if (!isLogin()) {
+        <div class="input-group">
+          <label>Nombre Completo</label>
+          <input type="text" class="input" formControlName="name" placeholder="Ej. Juan Pérez" [class.error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+          @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <span class="error-msg">El nombre debe tener al menos 3 caracteres</span>
+          }
+        </div>
+      }
+
+      <div class="input-group">
+        <label>Correo Electrónico</label>
+        <input type="email" class="input" formControlName="email" placeholder="ejemplo@correo.com" [class.error]="(isLogin() ? loginForm : registerForm).get('email')?.invalid && (isLogin() ? loginForm : registerForm).get('email')?.touched">
+        @if ((isLogin() ? loginForm : registerForm).get('email')?.invalid && (isLogin() ? loginForm : registerForm).get('email')?.touched) {
+          <span class="error-msg">Ingresa un correo electrónico válido</span>
+        }
+      </div>
+
+      @if (!isLogin()) {
+        <div class="input-group">
+          <label>Teléfono</label>
+          <input type="tel" class="input" formControlName="phone" placeholder="300 123 4567" [class.error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+          @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+            <span class="error-msg">Ingresa un teléfono válido de 10 dígitos</span>
+          }
+        </div>
+      }
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" class="input" formControlName="password" placeholder="••••••••" [class.error]="(isLogin() ? loginForm : registerForm).get('password')?.invalid && (isLogin() ? loginForm : registerForm).get('password')?.touched">
+        @if ((isLogin() ? loginForm : registerForm).get('password')?.invalid && (isLogin() ? loginForm : registerForm).get('password')?.touched) {
+          <span class="error-msg">
+            @if ((isLogin() ? loginForm : registerForm).get('password')?.errors?.['required']) { La contraseña es requerida }
+            @else if ((isLogin() ? loginForm : registerForm).get('password')?.errors?.['minlength']) { La contraseña debe tener al menos 8 caracteres }
+          </span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-large btn-block" [disabled]="loading() || (isLogin() ? loginForm.invalid : registerForm.invalid)">
+        @if (loading()) {
+          <span class="spinner"></span> Procesando...
+        } @else {
+          {{ isLogin() ? 'Entrar' : 'Registrarse' }}
+        }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>
+        {{ isLogin() ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?' }}
+        <button class="btn-link" (click)="toggleMode()">
+          {{ isLogin() ? 'Regístrate aquí' : 'Inicia sesión aquí' }}
+        </button>
+      </p>
+    </div>
+  </div>
+</div>

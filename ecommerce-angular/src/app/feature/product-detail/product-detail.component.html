@@ -1,0 +1,155 @@
+@if (!product()) {
+  <div class="container" style="padding: 4rem 0; text-align: center;">
+    <h2>Producto no encontrado</h2>
+    <a routerLink="/catalogo" class="btn btn-primary" style="margin-top: 1rem;">Volver al catálogo</a>
+  </div>
+} @else {
+  <div class="product-detail-page container">
+    <a routerLink="/catalogo" class="back-link">
+      <lucide-icon [name]="ArrowLeftIcon" [size]="16"></lucide-icon> Volver al catálogo
+    </a>
+
+    <div class="product-main">
+      <!-- Image Gallery -->
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="product()?.images?.[activeImage()]" [alt]="product()?.name" />
+        </div>
+        @if (product()!.images.length > 1) {
+          <div class="thumbnails">
+            @for (img of product()!.images; track $index) {
+              <div 
+                class="thumbnail" 
+                [class.active]="activeImage() === $index"
+                (click)="activeImage.set($index)"
+              >
+                <img [src]="img" [alt]="product()!.name + ' thumbnail ' + $index" />
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info-detail">
+        <p class="brand">{{ product()!.brand }}</p>
+        <h1>{{ product()!.name }}</h1>
+        
+        <div class="price-section">
+          <h2 class="price">{{ formatPrice(product()!.price) }}</h2>
+          <p class="stock-status" [class.in-stock]="product()!.stock > 0" [class.out-of-stock]="product()!.stock === 0">
+            @if (product()!.stock > 0) {
+              En Stock ({{ product()!.stock }} disponibles)
+            } @else {
+              Agotado
+            }
+          </p>
+        </div>
+
+        <p class="description">{{ product()!.description }}</p>
+
+        <div class="features-list">
+          <h3>Características clave</h3>
+          <ul>
+            @for (feat of product()!.features; track feat) {
+              <li>{{ feat }}</li>
+            }
+          </ul>
+        </div>
+
+        <!-- Variants -->
+        @for (variant of product()!.variants; track variant.name) {
+          <div class="variant-selector">
+            <h3>{{ variant.name }}</h3>
+            <div class="variant-options">
+              @for (opt of variant.options; track opt) {
+                <button 
+                  class="variant-btn" 
+                  [class.active]="selectedVariants()[variant.name] === opt"
+                  (click)="setVariant(variant.name, opt)"
+                >
+                  {{ opt }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Add to Cart Actions -->
+        <div class="cart-actions">
+          <div class="quantity-selector">
+            <button (click)="decreaseQuantity()" [disabled]="quantity() <= 1">-</button>
+            <input type="number" readonly [value]="quantity()" />
+            <button (click)="increaseQuantity()" [disabled]="quantity() >= product()!.stock">+</button>
+          </div>
+          
+          <button class="btn btn-primary btn-large btn-add" [disabled]="product()!.stock === 0" (click)="addToCart()">
+            <lucide-icon [name]="CartIcon" [size]="20"></lucide-icon>
+            Agregar al Carrito
+          </button>
+        </div>
+
+        <div class="extra-actions">
+          <button class="btn-icontext"><lucide-icon [name]="ShareIcon" [size]="16"></lucide-icon> Compartir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs (Description, Reviews) -->
+    <div class="product-tabs">
+      <div class="tabs-header">
+        <button class="tab-btn active">Reseñas ({{ product()!.reviews.length }})</button>
+      </div>
+      <div class="tab-content">
+        @if (product()!.reviews.length > 0) {
+          <div class="reviews-list">
+            @for (rev of product()!.reviews; track $index) {
+              <div class="review-item">
+                <div class="review-header">
+                  <h4>{{ rev.user }}</h4>
+                  <div class="stars">
+                    <!-- Standardize stars in realistic scenario -->
+                    <lucide-icon [name]="StarIcon" [size]="16" [color]="'#f59e0b'"></lucide-icon> {{ rev.rating }}/5
+                  </div>
+                </div>
+                <p>{{ rev.comment }}</p>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="no-reviews">No hay reseñas para este producto todavía. ¡Sé el primero en opinar!</p>
+        }
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    @if (relatedProducts().length > 0) {
+      <section class="related-products">
+        <h2>Productos Relacionados</h2>
+        <div class="products-grid">
+          @for (prod of relatedProducts(); track prod.id) {
+            <div class="product-card card">
+              <div class="product-image">
+                <a [routerLink]="['/producto', prod.id]">
+                  <img [src]="prod.images[0]" [alt]="prod.name" />
+                </a>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">{{ prod.brand }}</p>
+                <a [routerLink]="['/producto', prod.id]">
+                  <h3 class="product-name">{{ prod.name }}</h3>
+                </a>
+                <div class="product-footer">
+                  <span class="product-price">{{ formatPrice(prod.price) }}</span>
+                  <button class="btn-add-cart" aria-label="Agregar al carrito" (click)="cartService.addToCart(prod)">
+                    <lucide-icon [name]="CartIcon" [size]="20"></lucide-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

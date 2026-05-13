@@ -1,0 +1,86 @@
+<div class="container cart-container main-content">
+  @if (cartItems().length === 0) {
+    <div class="empty-cart-state">
+      <lucide-icon [name]="ShoppingBagIcon" [size]="48" strokeWidth="1.5"></lucide-icon>
+      <h2>Tu carrito está vacío</h2>
+      <p>Explora nuestro catálogo y encuentra algo que te guste</p>
+      <a routerLink="/catalogo" class="btn btn-primary">Ir al catálogo</a>
+    </div>
+  } @else {
+    <h1 class="cart-title">Carrito de Compras</h1>
+    
+    <div class="cart-layout">
+      <!-- Items List -->
+      <div class="cart-items-section">
+        <div class="cart-items-list">
+          @for (item of cartItems(); track item.id) {
+            <div class="cart-item">
+              <div class="item-visual">
+                <img [src]="item.images[0]" [alt]="item.name" />
+              </div>
+              
+              <div class="item-info">
+                <a [routerLink]="['/producto', item.id]" class="item-name">{{ item.name }}</a>
+                <span class="item-price-unit">{{ formatPrice(item.price) }}</span>
+              </div>
+              
+              <div class="item-quantity-controls">
+                <button class="qty-btn" (click)="updateQuantity(item.id, item.quantity, -1)">-</button>
+                <span class="qty-number">{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="updateQuantity(item.id, item.quantity, 1)">+</button>
+              </div>
+              
+              <div class="item-total-price">
+                {{ formatPrice(item.price * item.quantity) }}
+              </div>
+              
+              <div class="item-remove">
+                <button class="btn-remove" (click)="removeItem(item.id)">
+                  <lucide-icon [name]="TrashIcon" [size]="20" strokeWidth="1.5"></lucide-icon>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Summary Section -->
+      <aside class="cart-summary-section">
+        <div class="summary-card">
+          <h2>Resumen de Orden</h2>
+          
+          <div class="summary-details">
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value">{{ formatPrice(subtotal()) }}</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Envío</span>
+              <span class="value text-success">Gratis</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Impuestos (IVA 19%)</span>
+              <span class="value">{{ formatPrice(tax()) }}</span>
+            </div>
+          </div>
+
+          <div class="promo-section">
+            <div class="promo-input-group">
+              <input type="text" placeholder="Código de descuento" />
+              <button>Aplicar</button>
+            </div>
+          </div>
+          
+          <div class="summary-total-row">
+            <span class="label">Total</span>
+            <span class="value">{{ formatPrice(total()) }}</span>
+          </div>
+          
+          <button class="btn-checkout" (click)="checkout()">
+            Proceder al Pago
+          </button>
+        </div>
+      </aside>
+    </div>
+  }
+</div>

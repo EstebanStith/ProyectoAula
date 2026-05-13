@@ -1,0 +1,216 @@
+<div class="container account-container main-content">
+  <div class="account-layout">
+    <!-- Sidebar -->
+    <aside class="account-sidebar">
+      <div class="user-info">
+        <p class="user-name">{{ authService.currentUser()?.name }}</p>
+        <p class="user-email">{{ authService.currentUser()?.email }}</p>
+      </div>
+      
+      <div class="sidebar-divider"></div>
+
+      <nav class="account-nav">
+        <button 
+          class="nav-item" 
+          [class.active]="activeTab() === 'orders'" 
+          (click)="setTab('orders')"
+        >
+          Mis Órdenes
+        </button>
+        <button 
+          class="nav-item" 
+          [class.active]="activeTab() === 'addresses'" 
+          (click)="setTab('addresses')"
+        >
+          Direcciones
+        </button>
+        <button 
+          class="nav-item" 
+          [class.active]="activeTab() === 'profile'" 
+          (click)="setTab('profile')"
+        >
+          Perfil
+        </button>
+        <button class="nav-item logout-btn" (click)="logout()">
+          Cerrar Sesión
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="account-content">
+      
+      <!-- Orders Tab -->
+      @if (activeTab() === 'orders') {
+        <section class="tab-pane">
+          <h2 class="pane-title">Historial de Órdenes</h2>
+          
+          @if (loadingOrders()) {
+            <div class="skeleton-list">
+              <div class="skeleton-order shimmer"></div>
+              <div class="skeleton-order shimmer"></div>
+              <div class="skeleton-order shimmer"></div>
+            </div>
+          } @else if (orders().length === 0) {
+            <div class="empty-state">
+              <p>Aún no has realizado ninguna compra.</p>
+              <a routerLink="/catalogo" class="btn btn-primary mt-3">Explorar productos</a>
+            </div>
+          } @else {
+            <div class="orders-list">
+              @for (order of orders(); track order.id) {
+                <div class="order-card">
+                  <div class="order-header">
+                    <div class="order-meta">
+                      <span class="order-id">{{ order.id }}</span>
+                      <span class="order-date">{{ order.created_at | date:'d \'de\' MMMM \'de\' yyyy':'':'es-CO' }}</span>
+                    </div>
+                    <div class="order-status" [class]="'status-' + order.status.toLowerCase()">
+                      @if (order.status === 'delivered') { Entregado }
+                      @else if (order.status === 'pending') { Pendiente }
+                      @else if (order.status === 'cancelled') { Cancelado }
+                      @else if (order.status === 'shipped' || order.status === 'transit') { En Tránsito }
+                      @else { {{ order.status }} }
+                    </div>
+                  </div>
+                  
+                  <div class="order-items-minimal">
+                    @for (item of order.items; track item.product_name) {
+                      <div class="order-item-row">
+                        <span>{{ item.quantity }}x {{ item.product_name }}</span>
+                      </div>
+                    }
+                  </div>
+                  
+                  <div class="order-footer">
+                    <span class="order-total">{{ order.total | currency:'COP':'symbol-narrow':'1.0-0':'es-CO' }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Addresses Tab -->
+      @if (activeTab() === 'addresses') {
+        <section class="tab-pane">
+          <div class="pane-header">
+            <h2 class="pane-title">Mis Direcciones</h2>
+            <button class="btn btn-outline btn-add" (click)="openAddressModal()">Agregar Nueva</button>
+          </div>
+          
+          @if (loadingAddresses()) {
+            <div class="skeleton-grid">
+              <div class="skeleton-card shimmer"></div>
+              <div class="skeleton-card shimmer"></div>
+            </div>
+          } @else {
+            <div class="addresses-grid">
+              @for (addr of addresses(); track addr.id) {
+                <div class="address-card" [class.is-default]="addr.is_default">
+                  @if (addr.is_default) {
+                    <span class="badge-default">PREDETERMINADA</span>
+                  }
+                  <h3 class="addr-name">{{ addr.full_name }}</h3>
+                  <p class="addr-line">{{ addr.address }}</p>
+                  <p class="addr-line">{{ addr.city }}, {{ addr.department }}</p>
+                  <p class="addr-line">{{ addr.phone }} - {{ addr.postal_code }}</p>
+                  
+                  <div class="address-actions">
+                    <button (click)="openAddressModal(addr)">
+                      <lucide-icon [name]="EditIcon" [size]="14" strokeWidth="1.5"></lucide-icon> Editar
+                    </button>
+                    @if (!addr.is_default) {
+                      <button (click)="setDefaultAddress(addr.id)">Predeterminar</button>
+                    }
+                    <button class="text-danger" (click)="deleteAddress(addr.id)">
+                      <lucide-icon [name]="Trash2Icon" [size]="14" strokeWidth="1.5"></lucide-icon> Eliminar
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Profile Tab -->
+      @if (activeTab() === 'profile') {
+        <section class="tab-pane">
+          <h2 class="pane-title">Configuración de Perfil</h2>
+          <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+            <div class="form-stack">
+              <div class="input-group">
+                <label>Nombre Completo</label>
+                <input type="text" class="input" formControlName="name" />
+              </div>
+              <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" class="input" formControlName="email" />
+              </div>
+              <div class="input-group">
+                <label>Teléfono</label>
+                <input type="tel" class="input" formControlName="phone" />
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="!profileForm.valid">Guardar Cambios</button>
+            </div>
+          </form>
+        </section>
+      }
+    </main>
+  </div>
+</div>
+
+<!-- Modal logic remains the same but styles will be refined via CSS -->
+@if (showAddressModal()) {
+  <div class="modal-overlay" (click)="closeAddressModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">{{ editingAddressId() ? 'Editar Dirección' : 'Nueva Dirección' }}</h2>
+      <form [formGroup]="addressForm" (ngSubmit)="saveAddress()" class="modal-form">
+        <div class="form-grid-modal">
+          <div class="input-group">
+            <label>Nombre Completo</label>
+            <input type="text" class="input" formControlName="full_name">
+          </div>
+          <div class="input-group">
+            <label>Teléfono</label>
+            <input type="tel" class="input" formControlName="phone">
+          </div>
+        </div>
+        <div class="form-grid-modal mt-3">
+          <div class="input-group">
+            <label>Departamento</label>
+            <input type="text" class="input" formControlName="department">
+          </div>
+          <div class="input-group">
+            <label>Ciudad</label>
+            <input type="text" class="input" formControlName="city">
+          </div>
+        </div>
+        <div class="input-group mt-3">
+          <label>Dirección</label>
+          <input type="text" class="input" formControlName="address">
+        </div>
+        <div class="input-group mt-3">
+          <label>Código Postal</label>
+          <input type="text" class="input" formControlName="postal_code">
+        </div>
+        <div class="checkbox-group mt-3">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="is_default"> Establecer como predeterminada
+          </label>
+        </div>
+        <div class="modal-buttons mt-5">
+          <button type="button" class="btn-cancel" (click)="closeAddressModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!addressForm.valid || savingAddress()">
+            {{ savingAddress() ? 'Guardando...' : 'Guardar Dirección' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

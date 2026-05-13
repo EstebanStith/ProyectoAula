@@ -1,0 +1,99 @@
+<div class="catalog-page container">
+  <div class="catalog-header">
+    <h1>Catálogo de Productos</h1>
+    <div class="catalog-actions">
+      <button class="btn btn-outline mobile-filter-btn" (click)="toggleMobileFilters()">
+        <lucide-icon [name]="FilterIcon" [size]="18"></lucide-icon> Filtros
+      </button>
+      <select class="input sort-select" [(ngModel)]="sortOption">
+        <option value="relevance">Relevancia</option>
+        <option value="price-asc">Menor Precio</option>
+        <option value="price-desc">Mayor Precio</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+    <!-- Sidebar Filters -->
+    <aside class="catalog-sidebar" [class.show]="showMobileFilters()">
+      <div class="filter-group">
+        <h3>Categorías</h3>
+        <ul>
+          <li>
+            <label>
+              <input type="radio" name="category" [checked]="selectedCategory() === 'all'" (change)="onCategoryChange('all')" /> 
+              Todas
+            </label>
+          </li>
+          @for (cat of categories(); track cat.id) {
+            <li>
+              <label>
+                <input type="radio" name="category" [checked]="selectedCategory() == cat.id" (change)="onCategoryChange(cat.id)" /> 
+                {{ cat.name }}
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <h3>Rango de Precio</h3>
+        <div class="price-inputs">
+          <input type="number" class="input" [(ngModel)]="minPrice" placeholder="Min" />
+          <span>-</span>
+          <input type="number" class="input" [(ngModel)]="maxPrice" placeholder="Max" />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Marcas</h3>
+        <ul>
+          @for (brand of allBrands; track brand) {
+            <li>
+              <label>
+                <input type="checkbox" [checked]="selectedBrands().includes(brand)" (change)="toggleBrand(brand)" /> 
+                {{ brand }}
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <main class="catalog-content">
+      <p class="results-count">Mostrando {{ filteredProducts().length }} productos</p>
+      
+      @if (filteredProducts().length === 0) {
+        <div class="no-results">
+          <p>No se encontraron productos con los filtros seleccionados.</p>
+          <button class="btn btn-outline" (click)="resetFilters()">Restablecer Filtros</button>
+        </div>
+      } @else {
+        <div class="products-grid">
+          @for (prod of filteredProducts(); track prod.id) {
+            <div class="product-card card">
+              <div class="product-image">
+                <a [routerLink]="['/producto', prod.id]">
+                  <img [src]="prod.images[0]" [alt]="prod.name" />
+                </a>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">{{ prod.brand }}</p>
+                <a [routerLink]="['/producto', prod.id]">
+                  <h3 class="product-name">{{ prod.name }}</h3>
+                </a>
+                <div class="product-footer">
+                  <span class="product-price">{{ formatPrice(prod.price) }}</span>
+                  <button class="btn-add-cart" aria-label="Agregar al carrito" (click)="addToCart(prod)">
+                    <lucide-icon [name]="CartIcon" [size]="20"></lucide-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </main>
+  </div>
+</div>

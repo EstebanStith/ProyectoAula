@@ -1,0 +1,66 @@
+<div class="home-page">
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="badge">Nueva Colección</span>
+        <h1>Descubre la Última Tecnología y Moda</h1>
+        <p>Renueva tu hogar y tu estilo con nuestras ofertas exclusivas en cientos de productos seleccionados para ti.</p>
+        <a routerLink="/catalogo" class="btn btn-primary btn-large">
+          Ver Catálogo <lucide-icon [name]="ArrowRightIcon" [size]="20"></lucide-icon>
+        </a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=600" alt="Promoción" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section container">
+    <div class="section-header">
+      <h2>Categorías Principales</h2>
+      <a routerLink="/catalogo" class="view-all">Ver todas</a>
+    </div>
+    <div class="categories-grid">
+      @for (cat of categories$ | async; track cat.id) {
+        <a [routerLink]="['/catalogo']" [queryParams]="{category: cat.id}" class="category-card">
+          <img [src]="cat.image" [alt]="cat.name" />
+          <div class="category-overlay">
+            <h3>{{ cat.name }}</h3>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section container">
+    <div class="section-header">
+      <h2>Productos Destacados</h2>
+    </div>
+    <div class="products-grid">
+      @for (prod of featuredProducts$ | async; track prod.id) {
+        <div class="product-card card">
+          <div class="product-image">
+            <a [routerLink]="['/producto', prod.id]">
+              <img [src]="prod.images[0]" [alt]="prod.name" />
+            </a>
+          </div>
+          <div class="product-info">
+            <p class="product-brand">{{ prod.brand }}</p>
+            <a [routerLink]="['/producto', prod.id]">
+              <h3 class="product-name">{{ prod.name }}</h3>
+            </a>
+            <div class="product-footer">
+              <span class="product-price">{{ formatPrice(prod.price) }}</span>
+              <button class="btn-add-cart" aria-label="Agregar al carrito" (click)="addToCart(prod)">
+                <lucide-icon [name]="CartIcon" [size]="20"></lucide-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

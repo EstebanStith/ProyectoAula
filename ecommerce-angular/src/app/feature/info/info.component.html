@@ -1,0 +1,133 @@
+<div class="info-page container">
+  @if (pageType === 'about') {
+    <div class="content-wrapper">
+      <h1>Acerca de Punto Co</h1>
+      <p class="lead">Pasión por conectar a las personas con los productos que aman.</p>
+      
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Nuestra Historia</h2>
+          <p>Fundada en 2026, Punto Co nació con la visión de revolucionar el comercio electrónico en Colombia. Comenzamos como una pequeña iniciativa local y hoy conectamos a miles de compradores con las mejores marcas a nivel nacional.</p>
+          
+          <h2>Nuestra Misión</h2>
+          <p>Brindar una experiencia de compra excepcional, ofreciendo productos de alta calidad, a precios justos, con un servicio al cliente inigualable y logística de primer nivel.</p>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="Nuestro Equipo" />
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (pageType === 'contact') {
+    <div class="content-wrapper contact-wrapper">
+      <div class="contact-info">
+        <h1>Contáctanos</h1>
+        <p>Estamos aquí para ayudarte. Ponte en contacto con nuestro equipo de soporte.</p>
+        
+        <div class="contact-details">
+          <div class="detail-item">
+            <h3>Sede Principal</h3>
+            <p>Bogotá, Colombia<br/>Carrera 15 # 85-30, Oficina 401</p>
+          </div>
+          <div class="detail-item">
+            <h3>Llámanos</h3>
+            <p>+57 (601) 555-0123<br/>Lunes a Viernes, 8am - 6pm</p>
+          </div>
+          <div class="detail-item">
+            <h3>Escríbenos</h3>
+            <p>soporte&#64;puntoco.com.co</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form card">
+        <h2>Envíanos un mensaje</h2>
+        <form (submit)="$event.preventDefault()">
+          <div class="input-group">
+            <label>Nombre</label>
+            <input type="text" class="input" placeholder="Tu nombre" />
+          </div>
+          <div class="input-group">
+            <label>Correo Electrónico</label>
+            <input type="email" class="input" placeholder="tu@correo.com" />
+          </div>
+          <div class="input-group">
+            <label>Asunto</label>
+            <input type="text" class="input" placeholder="¿En qué podemos ayudarte?" />
+          </div>
+          <div class="input-group">
+            <label>Mensaje</label>
+            <textarea class="textarea" rows="4" placeholder="Describe tu consulta..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-large w-100">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (pageType === 'faq') {
+    <div class="content-wrapper faq-wrapper">
+      <h1>Preguntas Frecuentes</h1>
+      <p class="lead text-center">Encuentra respuestas rápidas a las dudas más comunes.</p>
+      
+      <div class="faq-list">
+        <div class="faq-item card" [class.open]="openFaq === 'faq1'">
+          <button class="faq-question" (click)="toggleFaq('faq1')">
+            <span>¿Cuáles son los métodos de pago aceptados?</span>
+            <span class="icon">{{ openFaq === 'faq1' ? '-' : '+' }}</span>
+          </button>
+          <div class="faq-answer">
+            <p>Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), PSE, Nequi, Daviplata y pago contra entrega en ciudades principales.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item card" [class.open]="openFaq === 'faq2'">
+          <button class="faq-question" (click)="toggleFaq('faq2')">
+            <span>¿Cuánto tiempo tarda el envío?</span>
+            <span class="icon">{{ openFaq === 'faq2' ? '-' : '+' }}</span>
+          </button>
+          <div class="faq-answer">
+            <p>Para ciudades principales el tiempo estimado es de 1 a 3 días hábiles. Para otras regiones puede tomar entre 3 y 5 días hábiles.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item card" [class.open]="openFaq === 'faq3'">
+          <button class="faq-question" (click)="toggleFaq('faq3')">
+            <span>¿Cómo puedo rastrear mi pedido?</span>
+            <span class="icon">{{ openFaq === 'faq3' ? '-' : '+' }}</span>
+          </button>
+          <div class="faq-answer">
+            <p>Puedes rastrear tu pedido desde la sección "Mi Cuenta" > "Órdenes" e ingresando el número de seguimiento proporcionado en el correo de confirmación de envío.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (pageType === 'returns') {
+    <div class="content-wrapper text-content">
+      <h1>Política de Devoluciones y Garantías</h1>
+      
+      <section>
+        <h2>Devoluciones por Retracto</h2>
+        <p>Tienes derecho a retractarte de tu compra en un plazo máximo de 5 días hábiles a partir de la recepción del producto. El producto debe ser devuelto en sus mismas condiciones originales, sin uso, y con todas sus etiquetas y empaques.</p>
+      </section>
+      
+      <section>
+        <h2>Proceso de Devolución</h2>
+        <ol>
+          <li>Inicia sesión y ve a "Mi Cuenta" > "Órdenes".</li>
+          <li>Selecciona la orden y haz clic en "Solicitar Devolución".</li>
+          <li>Completa el formulario indicando el motivo.</li>
+          <li>Recibirás un correo con la guía de devolución prepagada.</li>
+        </ol>
+      </section>
+      
+      <section>
+        <h2>Garantías</h2>
+        <p>Todos nuestros productos cuentan con una garantía legal. El tiempo de garantía varía según la categoría del producto y se especifica en la página de detalle de cada artículo. La garantía cubre defectos de fábrica y funcionamiento, no aplica para daños por mal uso.</p>
+      </section>
+    </div>
+  }
+</div>
