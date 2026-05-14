@@ -79,17 +79,36 @@ router.post('/', verifyToken, async (req, res) => {
     const { items, total, status = 'pending' } = req.body;
     const user_id = req.user.id;
 
+    // Validar que items sea un array
+    if (!Array.isArray(items) || items.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Items debe ser un array no vacío' });
+    }
+
+    // Validar que total sea un número válido
+    if (!total || isNaN(total)) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Total debe ser un número válido' });
+    }
+
+    // Crear la orden
     const orderRes = await client.query(
-      'INSERT INTO orders (user_id, total, status) VALUES ($1,$2,$3) RETURNING *',
-      [user_id, total, status]
+      'INSERT INTO orders (user_id, total, status) VALUES ($1, $2, $3) RETURNING *',
+      [user_id, parseFloat(total), status]
     );
     const order = orderRes.rows[0];
 
+    // Insertar items de la orden
     for (const item of items) {
+      if (!item.product_id || !item.quantity || !item.price) {
+        throw new Error('Cada item debe tener product_id, quantity y price');
+      }
+
       await client.query(
-        'INSERT INTO order_items (order_id, product_id, quantity, price) VALUES ($1,$2,$3,$4)',
-        [order.id, item.product_id, item.quantity, item.price]
+        'INSERT INTO order_items (order_id, product_id, quantity, price) VALUES ($1, $2, $3, $4)',
+        [order.id, item.product_id, item.quantity, parseFloat(item.price)]
       );
+
       // Descontar stock
       await client.query(
         'UPDATE products SET stock = stock - $1 WHERE id = $2',
@@ -97,11 +116,32 @@ router.post('/', verifyToken, async (req, res) => {
       );
     }
 
+    // Agregar primer paso de tracking
+    await client.query(
+      'INSERT INTO tracking_steps (order_id, step, description) VALUES ($1, $2, $3)',
+      [order.id, 'Orden creada', 'Tu orden ha sido creada y está pendiente de confirmación']
+    );
+
     await client.query('COMMIT');
-    res.status(201).json({ message: 'Orden creada', order });
+    
+    // Devolver la orden con un formato amigable
+    res.status(201).json({
+      message: 'Orden creada exitosamente',
+      order: {
+        id: 'ORD-' + order.id,
+        orderId: order.id,
+        status: order.status,
+        total: order.total,
+        created_at: order.created_at
+      }
+    });
   } catch (err) {
     await client.query('ROLLBACK');
-    res.status(500).json({ error: err.message });
+    console.error('Error creando orden:', err.message);
+    res.status(500).json({ 
+      error: err.message || 'Error al crear la orden',
+      details: process.env.NODE_ENV === 'development' ? err.message : undefined
+    });
   } finally {
     client.release();
   }

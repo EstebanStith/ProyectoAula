@@ -86,4 +86,9 @@ export class ProductDetailComponent implements OnInit {
       maximumFractionDigits: 0,
     }).format(price);
   }
+
+  onImageError(event: any, productId: string | number) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://picsum.photos/seed/${productId}/400/400`;
+  }
 }

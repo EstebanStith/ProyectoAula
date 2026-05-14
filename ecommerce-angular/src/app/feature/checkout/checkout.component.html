@@ -188,7 +188,7 @@
             <div class="review-items-list">
               @for (item of cartItems(); track item.id) {
                 <div class="review-product-item">
-                  <img [src]="item.images[0]" [alt]="item.name" />
+                  <img [src]="item.images[0]" [alt]="item.name" (error)="onImageError($event, item.id)" />
                   <div class="item-info">
                     <p class="name">{{ item.name }}</p>
                     <p class="meta">{{ item.quantity }} x {{ formatPrice(item.price) }}</p>

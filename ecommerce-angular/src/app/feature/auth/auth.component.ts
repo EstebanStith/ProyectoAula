@@ -8,7 +8,7 @@ import { LucideAngularModule, LogIn, UserPlus } from 'lucide-angular';
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule],
   templateUrl: './auth.component.html',
   styleUrls: ['./auth.component.css']
 })

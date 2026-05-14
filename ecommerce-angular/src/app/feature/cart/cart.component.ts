@@ -47,6 +47,11 @@ export class CartComponent {
     this.cartService.removeFromCart(id);
   }
 
+  onImageError(event: any, itemId: string | number) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://picsum.photos/seed/${itemId}/400/400`;
+  }
+
   checkout() {
     if (!this.authService.currentUser()) {
       this.toast.info('Debes iniciar sesión para proceder al pago');

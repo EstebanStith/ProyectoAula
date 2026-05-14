@@ -114,4 +114,9 @@ export class CatalogComponent implements OnInit {
   onCategoryChange(id: string | number) {
     this.selectedCategory.set(id);
   }
+
+  onImageError(event: any, productId: string | number) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://picsum.photos/seed/${productId}/400/400`;
+  }
 }

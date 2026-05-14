@@ -16,7 +16,7 @@
           @for (item of cartItems(); track item.id) {
             <div class="cart-item">
               <div class="item-visual">
-                <img [src]="item.images[0]" [alt]="item.name" />
+                <img [src]="item.images[0]" [alt]="item.name" (error)="onImageError($event, item.id)" />
               </div>
               
               <div class="item-info">

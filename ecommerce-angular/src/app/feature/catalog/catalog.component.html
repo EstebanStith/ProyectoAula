@@ -75,7 +75,7 @@
             <div class="product-card card">
               <div class="product-image">
                 <a [routerLink]="['/producto', prod.id]">
-                  <img [src]="prod.images[0]" [alt]="prod.name" />
+                  <img [src]="prod.images[0]" [alt]="prod.name" (error)="onImageError($event, prod.id)" />
                 </a>
               </div>
               <div class="product-info">

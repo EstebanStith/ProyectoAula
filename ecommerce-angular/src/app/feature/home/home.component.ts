@@ -34,4 +34,9 @@ export class HomeComponent {
   addToCart(product: Product) {
     this.cartService.addToCart(product);
   }
+
+  onImageError(event: any, productId: string | number) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://picsum.photos/seed/${productId}/400/400`;
+  }
 }

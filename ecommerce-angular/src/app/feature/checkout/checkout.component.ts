@@ -11,7 +11,7 @@ import { ToastService } from '../../core/services/toast.service';
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule],
   providers: [CurrencyPipe],
   templateUrl: './checkout.component.html',
   styleUrls: ['./checkout.component.css']
@@ -160,12 +160,24 @@ export class CheckoutComponent implements OnInit {
     this.orderService.createOrder(items, this.total()).subscribe({
       next: (res: any) => {
         this.cartService.clearCart();
-        this.router.navigate(['/orden-confirmada', res.id || 'ORD-' + Date.now()]);
+        const orderId = res.order?.id || res.order?.orderId || 'ORD-' + Date.now();
+        // Redirigir a página de confirmación si existe, sino a inicio
+        setTimeout(() => {
+          this.router.navigate(['/orden-confirmada', orderId]).catch(() => {
+            this.router.navigate(['/']);
+          });
+        }, 800);
       },
-      error: () => {
+      error: (err) => {
         this.processingOrder.set(false);
+        console.error('Error creating order:', err);
         this.toast.error('Hubo un error al procesar tu pedido. Intenta de nuevo.');
       }
     });
+  }
+
+  onImageError(event: any, itemId: string | number) {
+    const img = event.target as HTMLImageElement;
+    img.src = `https://picsum.photos/seed/${itemId}/400/400`;
   }
 }

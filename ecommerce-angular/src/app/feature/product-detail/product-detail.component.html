@@ -13,7 +13,7 @@
       <!-- Image Gallery -->
       <div class="product-gallery">
         <div class="main-image">
-          <img [src]="product()?.images?.[activeImage()]" [alt]="product()?.name" />
+          <img [src]="product()?.images?.[activeImage()]" [alt]="product()?.name" (error)="onImageError($event, product()!.id)" />
         </div>
         @if (product()!.images.length > 1) {
           <div class="thumbnails">
@@ -23,7 +23,7 @@
                 [class.active]="activeImage() === $index"
                 (click)="activeImage.set($index)"
               >
-                <img [src]="img" [alt]="product()!.name + ' thumbnail ' + $index" />
+                <img [src]="img" [alt]="product()!.name + ' thumbnail ' + $index" (error)="onImageError($event, product()!.id)" />
               </div>
             }
           </div>
@@ -131,7 +131,7 @@
             <div class="product-card card">
               <div class="product-image">
                 <a [routerLink]="['/producto', prod.id]">
-                  <img [src]="prod.images[0]" [alt]="prod.name" />
+                  <img [src]="prod.images[0]" [alt]="prod.name" (error)="onImageError($event, prod.id)" />
                 </a>
               </div>
               <div class="product-info">
